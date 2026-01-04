@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - Data Privacy Audit System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #444;
+        }
+
+        .value {
+            margin-left: 5px;
+            color: #222;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            border: none;
+            background: blue;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: darkblue;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>User Profile</h2>
+
+    <div id="profileBox">
+        <p>Loading profile...</p>
+    </div>
+
+    <button onclick="goDashboard()">Back to Dashboard</button>
+</div>
+
+<script>
+function goDashboard() {
+    window.location.href = "dashboard.html";
+}
+
+function loadProfile() {
+    const user_id = localStorage.getItem("user_id");
+
+    if (!user_id) {
+        document.getElementById("profileBox").innerHTML = "<p>Error: User not logged in.</p>";
+        return;
+    }
+
+    fetch(`http://localhost:5000/profile/${user_id}`)
+    .then(res => res.json())
+    .then(data => {
+
+        if (data.error) {
+            document.getElementById("profileBox").innerHTML = `<p>${data.error}</p>`;
+            return;
+        }
+
+        document.getElementById("profileBox").innerHTML = `
+            <div class="field">
+                <span class="label">User ID:</span>
+                <span class="value">${data.user_id}</span>
+            </div>
+
+            <div class="field">
+                <span class="label">Username:</span>
+                <span class="value">${data.username}</span>
+            </div>
+
+            <div class="field">
+                <span class="label">Email:</span>
+                <span class="value">${data.email || "N/A"}</span>
+            </div>
+
+            <div class="field">
+                <span class="label">Phone:</span>
+                <span class="value">${data.phone || "N/A"}</span>
+            </div>
+
+            <div class="field">
+                <span class="label">Role ID:</span>
+                <span class="value">${data.role_id}</span>
+            </div>
+
+            <div class="field">
+                <span class="label">Department ID:</span>
+                <span class="value">${data.dept_id}</span>
+            </div>
+        `;
+    })
+    .catch(err => {
+        console.log(err);
+        document.getElementById("profileBox").innerHTML = "<p>Error loading profile.</p>";
+    });
+}
+
+loadProfile();
+</script>
+
+</body>
+</html>

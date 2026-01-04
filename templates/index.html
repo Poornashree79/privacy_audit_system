@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PrivacyGuard Pro</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1A1625 0%, #0F172A 100%);
+            background-attachment: fixed;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.3) 0%, transparent 70%);
+            top: -250px;
+            left: -250px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.3) 0%, transparent 70%);
+            bottom: -200px;
+            right: -200px;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, 50px) scale(1.1); }
+        }
+
+        .login-box {
+            width: 420px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 45px;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.3);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            position: relative;
+            z-index: 1;
+            animation: slideIn 0.8s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-box:hover {
+            box-shadow: 0 12px 40px rgba(236, 72, 153, 0.4);
+            border-color: rgba(236, 72, 153, 0.4);
+        }
+
+        h2 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 35px;
+            text-align: center;
+            background: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px 20px;
+            margin: 14px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        input::placeholder {
+            color: rgba(229, 231, 235, 0.5);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #EC4899;
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.4);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(236, 72, 153, 0.6);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .msg {
+            margin-top: 20px;
+            text-align: center;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+        <div style="text-align: center; margin-bottom: 10px;">
+            <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #EC4899 0%, #A78BFA 100%); border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; font-size: 36px; box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4); animation: pulse 2s ease-in-out infinite;">🔐</div>
+        </div>
+        <h2 style="margin-bottom: 15px;">PrivacyGuard Pro</h2>
+        <p style="text-align: center; color: #A78BFA; margin-bottom: 25px; font-size: 14px;">Secure Access Portal</p>    <input type="text" id="username" placeholder="Enter username">
+    <input type="password" id="password" placeholder="Enter password">
+
+    <button onclick="loginUser()">Login</button>
+
+    <div class="msg" id="msg"></div>
+</div>
+
+<script>
+function loginUser() {
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if (!username || !password) {
+        document.getElementById("msg").innerText = "Please enter username and password.";
+        return;
+    }
+
+    fetch("http://localhost:5000/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+    })
+    .then(async res => {
+        const data = await res.json();
+        console.log("Response:", data);
+
+        if (!res.ok) {
+            document.getElementById("msg").innerText = data.error || "Invalid login.";
+            return;
+        }
+
+        // Save token + user info in browser
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user_id", data.user_id);
+        localStorage.setItem("role_id", data.role_id);
+
+        document.getElementById("msg").style.color = "green";
+        document.getElementById("msg").innerText = "Login successful!";
+
+        // Redirect to dashboard
+        setTimeout(() => {
+            window.location.href = "dashboard.html";
+        }, 1000);
+    })
+    .catch(err => {
+        console.log(err);
+        document.getElementById("msg").innerText = "Error connecting to server.";
+    });
+}
+</script>
+
+</body>
+</html>

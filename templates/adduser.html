@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add User - Data Privacy Audit System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1A1625 0%, #0F172A 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #E5E7EB;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #7C3AED 0%, #EC4899 100%);
+            padding: 20px 40px;
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #EC4899 0%, #A78BFA 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 6px 20px rgba(167, 139, 250, 0.6); }
+        }
+
+        .brand-name {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient(180deg, rgba(124, 58, 237, 0.2) 0%, rgba(15, 23, 42, 0.8) 100%);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(167, 139, 250, 0.2);
+            color: white;
+            padding-top: 90px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            box-shadow: 4px 0 20px rgba(124, 58, 237, 0.2);
+            z-index: 5;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 16px 24px;
+            color: #E5E7EB;
+            text-decoration: none;
+            margin: 8px 12px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .sidebar a:hover {
+            background: linear-gradient(90deg, rgba(124, 58, 237, 0.3), rgba(236, 72, 153, 0.3));
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+        }
+
+        .container {
+            margin-left: 270px;
+            margin-top: 85px;
+            padding: 40px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+        }
+
+        .form-box {
+            width: 450px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.2);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .form-box:hover {
+            box-shadow: 0 12px 40px rgba(236, 72, 153, 0.3);
+            border-color: rgba(236, 72, 153, 0.4);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 18px;
+            margin: 12px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        input::placeholder {
+            color: rgba(229, 231, 235, 0.5);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #EC4899;
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        select option {
+            background: #1A1625;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(236, 72, 153, 0.5);
+        }
+
+        .msg {
+            margin-top: 20px;
+            font-size: 15px;
+            text-align: center;
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">🔐</div>
+    <span class="brand-name">PrivacyGuard Pro</span>
+</div>
+
+<div class="sidebar">
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="users.html">👥 Users</a>
+    <a href="adduser.html" id="addUserLink" style="display:none;">➕ Add User</a>
+    <a href="departments.html" id="deptsLink" style="display:none;">🏢 Departments</a>
+    <a href="roles.html" id="rolesLink" style="display:none;">👤 Roles</a>
+    <a href="anomalies.html" id="anomaliesLink" style="display:none;">🚨 Anomalies</a>
+    <a href="logs.html" id="auditLogsLink" style="display:none;">📜 Audit Logs</a>
+    <a href="#" onclick="logout()">🚪 Logout</a>
+</div>
+
+<div class="container">
+    <h2>Add New User</h2>
+
+    <div class="form-box">
+        <input type="text" id="username" placeholder="Enter username" required />
+        <input type="password" id="password" placeholder="Enter password" required />
+        <input type="email" id="email" placeholder="Enter email (optional)" />
+        <input type="text" id="phone" placeholder="Enter phone (optional)" />
+
+        <select id="role_id">
+            <option value="1">Full Admin</option>
+            <option value="2">Department Admin</option>
+            <option value="3">Regular User</option>
+        </select>
+
+        <select id="dept_id">
+            <option value="1">IT</option>
+            <option value="2">HR</option>
+            <option value="3">Finance</option>
+            <option value="4">Operations</option>
+            <option value="5">Marketing</option>
+        </select>
+
+        <button onclick="addUser()">Add User</button>
+
+        <div class="msg" id="msg"></div>
+    </div>
+</div>
+
+<script>
+    const token = localStorage.getItem("token");
+    const actor_user_id = localStorage.getItem("user_id") || 0;
+    const roleId = localStorage.getItem("role_id");
+
+    if (!actor_user_id || !token) {
+        alert("Please login first!");
+        window.location.href = "index.html";
+    }
+
+    // Show Add User only for Full Admin (role_id = 1)
+    if (parseInt(roleId) === 1) {
+        document.getElementById("addUserLink").style.display = "block";
+    }
+    
+    // Show Audit Logs for Full Admin (1) and Dept Admin (2)
+    if (parseInt(roleId) === 1 || parseInt(roleId) === 2) {
+        document.getElementById("auditLogsLink").style.display = "block";
+    }
+
+    // Show Departments for all authenticated users
+    document.getElementById("deptsLink").style.display = "block";
+
+    // Show Roles for Full Admin (1) and Dept Admin (2)
+    if (parseInt(roleId) === 1 || parseInt(roleId) === 2) {
+        document.getElementById("rolesLink").style.display = "block";
+    }
+
+    // Show Anomalies only for Full Admin (1)
+    if (parseInt(roleId) === 1) {
+        document.getElementById("anomaliesLink").style.display = "block";
+    }
+
+    function addUser() {
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const role_id = document.getElementById("role_id").value;
+        const dept_id = document.getElementById("dept_id").value;
+
+        if (!username || !password) {
+            document.getElementById("msg").innerText = "All fields are required.";
+            return;
+        }
+
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+
+        fetch("http://localhost:5000/adduser", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                username,
+                password,
+                email: email || null,
+                phone: phone || null,
+                role_id: parseInt(role_id),
+                dept_id: parseInt(dept_id)
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.error) {
+                document.getElementById("msg").innerText = data.error;
+                return;
+            }
+
+            document.getElementById("msg").style.color = "green";
+            document.getElementById("msg").innerText = "User added successfully!";
+
+            setTimeout(() => {
+                window.location.href = "users.html";
+            }, 1000);
+        })
+        .catch(err => {
+            console.log(err);
+            document.getElementById("msg").innerText = "Error connecting to server.";
+        });
+    }
+
+    function logout() {
+        localStorage.clear();
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>

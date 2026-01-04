@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit User</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1A1625 0%, #0F172A 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 40px;
+            color: #E5E7EB;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 18px;
+            margin: 12px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        input::placeholder {
+            color: rgba(229, 231, 235, 0.5);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #EC4899;
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        select option {
+            background: #1A1625;
+            color: white;
+        }
+
+        button {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(236, 72, 153, 0.5);
+        }
+
+        form {
+            width: 450px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.2);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        form:hover {
+            box-shadow: 0 12px 40px rgba(236, 72, 153, 0.3);
+            border-color: rgba(236, 72, 153, 0.4);
+        }
+
+        #msg {
+            margin-top: 20px;
+            font-size: 15px;
+            text-align: center;
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Edit User</h2>
+
+<button onclick="goBack()">⬅ Back</button>
+
+<form id="editForm">
+    <input type="text" id="name" placeholder="Enter name">
+    <input type="email" id="email" placeholder="Enter email">
+    <input type="text" id="phone" placeholder="Enter phone">
+    
+    <select id="role_id">
+        <option value="1">Full Admin</option>
+        <option value="2">Department Admin</option>
+        <option value="3">Regular User</option>
+    </select>
+
+    <button type="button" onclick="updateUser()">Update User</button>
+</form>
+
+<p id="msg"></p>
+
+<script>
+const userId = new URLSearchParams(window.location.search).get("id");
+
+function goBack() {
+    window.location.href = "users.html";
+}
+
+function loadUser() {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        alert("Please login first!");
+        window.location.href = "index.html";
+        return;
+    }
+
+    fetch(`http://localhost:5000/users/${userId}`, {
+        method: "GET",
+        headers: {
+            "Authorization": `Bearer ${token}`
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (!data.user_id) {
+            alert("User not found");
+            window.location.href = "users.html";
+            return;
+        }
+
+        document.getElementById("name").value = data.username || '';
+        document.getElementById("email").value = data.email || '';
+        document.getElementById("phone").value = data.phone || '';
+        document.getElementById("role_id").value = data.role_id || 3;
+    })
+    .catch(err => {
+        console.error("Error loading user:", err);
+        alert("Error loading user data");
+        window.location.href = "users.html";
+    });
+}
+
+function updateUser() {
+    const token = localStorage.getItem("token");
+
+    const userData = {
+        username: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        role_id: parseInt(document.getElementById("role_id").value)
+    };
+
+    if (!userData.username) {
+        alert("Username is required");
+        return;
+    }
+
+    fetch(`http://localhost:5000/users/${userId}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify(userData)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.error) {
+            document.getElementById("msg").innerText = data.error;
+            document.getElementById("msg").style.color = "red";
+        } else {
+            document.getElementById("msg").innerText = data.message || "User updated successfully!";
+            document.getElementById("msg").style.color = "green";
+            setTimeout(() => {
+                window.location.href = "users.html";
+            }, 1500);
+        }
+    })
+    .catch(err => {
+        console.error("Error updating user:", err);
+        document.getElementById("msg").innerText = "Error updating user";
+        document.getElementById("msg").style.color = "red";
+    });
+}
+
+loadUser();
+</script>
+
+</body>
+</html>

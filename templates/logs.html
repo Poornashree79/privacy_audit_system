@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Logs</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1A1625 0%, #0F172A 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 40px;
+            color: #E5E7EB;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+        }
+
+        button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+            margin-bottom: 20px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(236, 72, 153, 0.5);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.2);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+        }
+        
+        th {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.4), rgba(236, 72, 153, 0.4));
+            color: white;
+            padding: 18px;
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        td {
+            border-bottom: 1px solid rgba(167, 139, 250, 0.1);
+            padding: 16px;
+            color: #E5E7EB;
+            transition: all 0.3s ease;
+        }
+
+        tr:hover td {
+            background: rgba(167, 139, 250, 0.05);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Audit Logs</h2>
+
+<button onclick="window.location.href='dashboard.html'">⬅ Back</button>
+
+<table>
+    <thead>
+        <tr>
+            <th>Log ID</th>
+            <th>Username</th>
+            <th>Operation</th>
+            <th>Timestamp</th>
+            <th>IP Address</th>
+            <th>Hash (Blockchain)</th>
+        </tr>
+    </thead>
+    <tbody id="logTable"></tbody>
+</table>
+
+<script>
+function loadLogs() {
+    const token = localStorage.getItem("token");
+    const role = localStorage.getItem("role_id");
+
+    fetch("http://localhost:5000/auditlogs", {
+        headers: {
+            "Authorization": `Bearer ${token}`,
+            "role_id": role
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        const table = document.getElementById("logTable");
+        table.innerHTML = "";
+
+        if (!data.logs || data.logs.length === 0) {
+            table.innerHTML = '<tr><td colspan="6" style="text-align:center;">No audit logs found</td></tr>';
+            return;
+        }
+
+        data.logs.forEach(l => {
+            const row = `
+                <tr>
+                    <td>${l.log_id}</td>
+                    <td>${l.username}</td>
+                    <td>${l.operation}</td>
+                    <td>${l.timestamp}</td>
+                    <td>${l.ip_address || 'N/A'}</td>
+                    <td>${l.current_hash ? l.current_hash.substring(0, 10) + '...' : 'N/A'}</td>
+                </tr>
+            `;
+            table.innerHTML += row;
+        });
+    })
+    .catch(err => {
+        console.error("Error loading logs:", err);
+        alert("Error loading audit logs");
+    });
+}
+
+loadLogs();
+</script>
+
+</body>
+</html>

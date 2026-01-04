@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Data Privacy Audit System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1A1625 0%, #0F172A 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #E5E7EB;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #7C3AED 0%, #EC4899 100%);
+            padding: 20px 40px;
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #EC4899 0%, #A78BFA 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 6px 20px rgba(167, 139, 250, 0.6); }
+        }
+
+        .brand-name {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient(180deg, rgba(124, 58, 237, 0.2) 0%, rgba(15, 23, 42, 0.8) 100%);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(167, 139, 250, 0.2);
+            color: white;
+            padding-top: 90px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            box-shadow: 4px 0 20px rgba(124, 58, 237, 0.2);
+            z-index: 5;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 16px 24px;
+            color: #E5E7EB;
+            text-decoration: none;
+            margin: 8px 12px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .sidebar a:hover {
+            background: linear-gradient(90deg, rgba(124, 58, 237, 0.3), rgba(236, 72, 153, 0.3));
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+        }
+
+        .container {
+            margin-left: 270px;
+            margin-top: 85px;
+            padding: 40px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: white;
+            font-size: 36px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+        }
+
+        .card {
+            width: 350px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.2);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(236, 72, 153, 0.3);
+            border-color: rgba(236, 72, 153, 0.4);
+        }
+
+        .card h3 {
+            color: #EC4899;
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: #E5E7EB;
+            font-size: 16px;
+            margin: 12px 0;
+            line-height: 1.6;
+        }
+
+        .card b {
+            color: #A78BFA;
+            font-weight: 600;
+        }
+
+        .card span {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">🔐</div>
+    <span class="brand-name">PrivacyGuard Pro</span>
+</div>
+
+<div class="sidebar">
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="users.html">👥 Users</a>
+    <a href="adduser.html" id="addUserLink" style="display:none;">➕ Add User</a>
+    <a href="departments.html" id="deptsLink" style="display:none;">🏢 Departments</a>
+    <a href="roles.html" id="rolesLink" style="display:none;">👤 Roles</a>
+    <a href="anomalies.html" id="anomaliesLink" style="display:none;">🚨 Anomalies</a>
+    <a href="logs.html" id="auditLogsLink" style="display:none;">📜 Audit Logs</a>
+    <a href="#" onclick="logout()">🚪 Logout</a>
+</div>
+
+<div class="container">
+    <h1>Welcome, <span id="username"></span> 👋</h1>
+
+    <div class="card">
+        <h3>Your Details</h3>
+        <p><b>User ID:</b> <span id="uid"></span></p>
+        <p><b>Role ID:</b> <span id="rid"></span></p>
+    </div>
+</div>
+
+<script>
+    // Check login
+    const userId = localStorage.getItem("user_id");
+    const roleId = localStorage.getItem("role_id");
+    const token = localStorage.getItem("token");
+
+    if (!userId || !token) {
+        alert("Please login first!");
+        window.location.href = "index.html";
+    }
+
+    // Show Add User only for Full Admin (role_id = 1)
+    if (parseInt(roleId) === 1) {
+        document.getElementById("addUserLink").style.display = "block";
+    }
+    
+    // Show Audit Logs for Full Admin (1) and Dept Admin (2)
+    if (parseInt(roleId) === 1 || parseInt(roleId) === 2) {
+        document.getElementById("auditLogsLink").style.display = "block";
+    }
+
+    // Show Departments for all authenticated users
+    document.getElementById("deptsLink").style.display = "block";
+
+    // Show Roles for Full Admin (1) and Dept Admin (2)
+    if (parseInt(roleId) === 1 || parseInt(roleId) === 2) {
+        document.getElementById("rolesLink").style.display = "block";
+    }
+
+    // Show Anomalies only for Full Admin (1)
+    if (parseInt(roleId) === 1) {
+        document.getElementById("anomaliesLink").style.display = "block";
+    }
+
+    // Load username from backend
+    fetch(`http://localhost:5000/profile/${userId}`, {
+        headers: {
+            'Authorization': `Bearer ${token}`
+        }
+    })
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("username").innerText = data.username || 'N/A';
+            document.getElementById("uid").innerText = data.user_id || 'N/A';
+            document.getElementById("rid").innerText = data.role_id || 'N/A';
+        })
+        .catch((err) => {
+            console.error("Error loading profile:", err);
+            alert("Error loading profile.");
+        });
+
+    // Logout
+    function logout() {
+        localStorage.clear();
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>

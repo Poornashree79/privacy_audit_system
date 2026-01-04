@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: Arial; background: #f2f2f2; padding: 40px; }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        }
+        h2 { text-align: center; margin-bottom: 20px; }
+        button {
+            width: 100%; padding: 15px; margin: 10px 0;
+            background: blue; color: white; border: none;
+            border-radius: 5px; cursor: pointer; font-size: 16px;
+        }
+        button:hover { background: darkblue; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h2>Admin Dashboard</h2>
+
+    <button onclick="window.location.href='users.html'">Manage Users</button>
+    <button onclick="window.location.href='roles.html'">Manage Roles</button>
+    <button onclick="window.location.href='departments.html'">Manage Departments</button>
+    <button onclick="window.location.href='logs.html'">View Audit Logs</button>
+    <button onclick="window.location.href='change_password.html'">Change Password</button>
+
+    <button onclick="logout()" style="background:red;margin-top:20px;">Logout</button>
+</div>
+
+<script>
+function logout() {
+    localStorage.clear();
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
